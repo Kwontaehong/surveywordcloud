@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>주관식 설문 워드클라우드</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="주관식 설문 워드클라우드">
+        <div class="input-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Survey Text Cloud</p>
+            <h1>주관식 설문 워드클라우드</h1>
+          </div>
+
+          <div class="upload-zone" id="dropZone">
+            <input id="fileInput" type="file" accept=".txt,.csv,.json,text/plain,text/csv,application/json" />
+            <label for="fileInput" class="upload-label">
+              <span class="upload-icon" aria-hidden="true">+</span>
+              <span>
+                <strong>파일 업로드</strong>
+                <small id="fileName">TXT, CSV, JSON</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="sets-header">
+            <span class="field-label">질문 및 답변</span>
+            <button id="addSetBtn" class="ghost-button compact" type="button">질문/답변 추가</button>
+          </div>
+          <div id="questionSets" class="question-sets"></div>
+
+          <div class="control-grid">
+            <label>
+              <span>최소 글자 수</span>
+              <input id="minLength" type="number" min="1" max="10" value="2" />
+            </label>
+            <label>
+              <span>표시 단어</span>
+              <input id="maxWords" type="number" min="10" max="120" value="55" />
+            </label>
+          </div>
+
+          <label class="field-label" for="stopWords">제외 단어</label>
+          <input id="stopWords" type="text" value="그리고, 그러나, 그래서, 너무, 정말, 조금, 대한, 것이, 있는, 없는, 합니다, 했습니다" />
+
+          <div class="actions">
+            <button id="analyzeBtn" class="primary-button" type="button">워드클라우드 분석</button>
+            <button id="sampleBtn" class="ghost-button" type="button">샘플</button>
+            <button id="clearBtn" class="icon-button" type="button" title="초기화" aria-label="초기화">×</button>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Result</p>
+              <h2>분석 결과</h2>
+            </div>
+            <div class="result-tools">
+              <div class="stats" aria-label="분석 통계">
+                <span><strong id="totalSets">0</strong>개 세트</span>
+                <span><strong id="totalWords">0</strong>개 단어</span>
+                <span><strong id="uniqueWords">0</strong>개 유형</span>
+              </div>
+              <button id="downloadPdfBtn" class="ghost-button compact" type="button">PDF 저장</button>
+            </div>
+          </div>
+
+          <div id="resultsContainer" class="results-container">
+            <div id="emptyState" class="empty-state empty-result">
+              <strong>분석 대기 중</strong>
+              <span>질문과 답변을 입력하거나 파일을 업로드하세요.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
